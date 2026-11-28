@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>CyrkRadar Polska</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <style>
+    :root{font-family:system-ui,-apple-system,Arial,sans-serif;color:#172033;background:#f3f5f8}
+    *{box-sizing:border-box}body{margin:0}.top{background:#101827;color:white;padding:18px 16px}
+    .top h1{font-size:22px;margin:0 0 4px}.top p{margin:0;color:#cbd5e1;font-size:13px}
+    .wrap{padding:14px;max-width:1100px;margin:auto}.notice{background:#fff7df;border:1px solid #f1d58a;border-radius:12px;padding:11px 13px;font-size:13px;margin-bottom:12px}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+    .stat{background:white;border-radius:12px;padding:12px}.stat b{display:block;font-size:21px}.stat span{font-size:11px;color:#64748b}
+    #map{height:55vh;min-height:350px;border-radius:14px;border:1px solid #d8dee8;z-index:1}
+    .panel{background:white;border-radius:14px;padding:14px;margin-top:12px}
+    .panel h2{font-size:17px;margin:0 0 10px}.event{padding:10px 0;border-top:1px solid #edf0f4}.event:first-of-type{border-top:0}
+    .tag{font-size:11px;border-radius:20px;padding:3px 8px;background:#fff0d6;color:#805400}
+    .muted{color:#64748b;font-size:12px}.footer{padding:20px;text-align:center;color:#64748b;font-size:11px}
+    @media(min-width:760px){.layout{display:grid;grid-template-columns:1.6fr 1fr;gap:14px}#map{height:70vh}.panel{margin-top:0}}
+  </style>
+</head>
+<body>
+<header class="top"><h1>🎪 CyrkRadar Polska</h1><p>Mapa tras, wydarzeń i obecności cyrków w Polsce</p></header>
+<main class="wrap">
+  <div class="notice"><b>Tryb demonstracyjny.</b> Widoczne punkty i wydarzenia są przykładowe — nie są potwierdzonymi występami.</div>
+  <section class="stats">
+    <div class="stat"><b id="countCities">3</b><span>miasta demo</span></div>
+    <div class="stat"><b id="countEvents">3</b><span>wpisy demo</span></div>
+    <div class="stat"><b>PL</b><span>obszar monitorowania</span></div>
+  </section>
+  <div class="layout">
+    <div id="map" aria-label="Mapa Polski"></div>
+    <section class="panel">
+      <h2>Wydarzenia i wykrycia</h2>
+      <div id="events">
+        <div class="event"><b>Warszawa</b> <span class="tag">DEMO</span><div class="muted">Przykładowy wpis — Cyrk A</div></div>
+        <div class="event"><b>Łódź</b> <span class="tag">DEMO</span><div class="muted">Przykładowy wpis — Cyrk B</div></div>
+        <div class="event"><b>Katowice</b> <span class="tag">DEMO</span><div class="muted">Przykładowy wpis — Cyrk Safari</div></div>
+      </div>
+      <p class="muted">W kolejnej wersji podłączymy prawdziwe źródła, linki, daty skanowania i status potwierdzenia.</p>
+    </section>
+  </div>
+</main>
+<div class="footer">CyrkRadar Polska · wersja startowa</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const map=L.map('map').setView([52.1,19.4],6);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap'}).addTo(map);
+const demos=[
+ {name:'Warszawa',lat:52.2297,lon:21.0122,circus:'Cyrk A'},
+ {name:'Łódź',lat:51.7592,lon:19.4550,circus:'Cyrk B'},
+ {name:'Katowice',lat:50.2649,lon:19.0238,circus:'Cyrk Safari'}
+];
+demos.forEach(x=>L.marker([x.lat,x.lon]).addTo(map).bindPopup('<b>'+x.name+'</b><br>'+x.circus+'<br><small>Wpis demonstracyjny</small>'));
+</script>
+</body></html>
